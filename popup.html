@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h2>지켜보고 있다 👀</h2>
+    <div id="statusText">현재 상태: 대기 중</div>
+    <input
+      type="text"
+      id="taskName"
+      placeholder="지금 해야 할 일 (예: 블로그 작성)"
+    />
+    <textarea
+      id="allowedSites"
+      rows="3"
+      placeholder="허용 사이트 (쉼표로 구분)"
+    ></textarea>
+    <div class="time-setting">
+      <span>딴짓 허용 시간 (분 단위)</span>
+      <input type="number" id="limitMinutes" min="1" max="60" value="3" />
+    </div>
+    <div class="btnContainer">
+      <button id="saveBtn">집중 시작</button>
+      <button id="stopBtn">끄기</button>
+    </div>
+    <!-- <footer>
+      <a href="https://www.flaticon.com/free-icons/clock" title="clock icons" target="_blank">
+        Icon by Freepik - Flaticon
+      </a>
+    </footer> -->
+
+    <script src="popup.js"></script>
+  </body>
+</html>

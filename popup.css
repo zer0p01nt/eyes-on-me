@@ -1,0 +1,113 @@
+body {
+  width: 300px;
+  padding: 15px;
+  font-family:
+    "Pretendard",
+    -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    Roboto,
+    sans-serif;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+input,
+textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+textarea {
+  resize: none;
+  height: 80px;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #000;
+}
+
+.time-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #444;
+  padding-left: 3px;
+}
+
+.time-setting input {
+  width: 60px;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.btnContainer {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit;
+}
+
+#saveBtn {
+  background: #000;
+  flex: 2;
+  transition: background 0.2s ease-in-out;
+}
+
+#saveBtn:hover {
+  background: #333;
+}
+
+#stopBtn {
+  background: #999;
+  flex: 1;
+  transition: background 0.2s ease-in-out;
+}
+
+#stopBtn:hover {
+  background: #666;
+}
+
+#statusText {
+  font-size: 13px;
+  margin: 10px 0;
+  color: #666;
+}
+
+/* footer {
+  margin-top: 20px;
+  margin-bottom: 0;
+  font-size: 10px;
+  color: #ccc;
+}
+footer a {
+  color: #ccc;
+  text-decoration: none;
+} */
