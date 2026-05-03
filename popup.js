@@ -24,7 +24,8 @@ const saveTemporarily = () => {
     .split(",")
     .map((s) => s.trim())
     .filter((s) => s !== "");
-  const limitMinutes = parseInt(limitInput.value) || 3; // 기본값 3분
+  const limitValue = parseInt(limitInput.value);
+  const limitMinutes = isNaN(limitValue) ? 3 : limitValue; // 기본값 3분
   chrome.storage.local.set({ task, sites, limitMinutes });
 };
 
@@ -33,7 +34,7 @@ sitesInput.addEventListener("input", saveTemporarily);
 limitInput.addEventListener("input", saveTemporarily);
 
 // 집중 시작
-document.getElementById("saveBtn").addEventListener("click", () => {
+document.getElementById("saveBtn").addEventListener("click", async () => {
   const task = taskInput.value;
   const sites = sitesInput.value
     .split(",")
@@ -45,12 +46,27 @@ document.getElementById("saveBtn").addEventListener("click", () => {
     return;
   }
 
-  chrome.storage.local.set({ isRunning: true }, () => {
-    updateStatusUI(true);
-    alert(
-      `집중 모드 시작! 딴 짓은 ${limitInput.value}분까지만 허용할게요. 화이팅!`,
-    );
-  });
+  // 현재 탭 정보를 가져와서 딴짓 여부 선제적 판단
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const isAllowed = sites.some((site) => tab.url.includes(site));
+
+  // 만약 시작 버튼을 누른 곳이 딴짓 사이트라면, 즉시 시작 시각을 기록
+  const startTime = isAllowed ? null : Date.now();
+
+  chrome.storage.local.set(
+    {
+      task,
+      sites,
+      isRunning: true,
+      storageOffTime: startTime,
+    },
+    () => {
+      updateStatusUI(true);
+      alert(
+        `집중 모드 시작! 딴 짓은 ${limitInput.value}분까지만 허용할게요. 화이팅!`,
+      );
+    },
+  );
 });
 
 // 집중 종료

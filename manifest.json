@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Eyes on Me 👀",
   "version": "1.0",
-  "permissions": ["tabs", "storage", "scripting"],
+  "permissions": ["tabs", "storage", "scripting", "alarms"],
   "host_permissions": ["http://*/*", "https://*/*"],
   "icons": {
     "16": "icon.png",
